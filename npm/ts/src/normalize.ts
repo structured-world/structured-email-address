@@ -3,6 +3,7 @@
 import type { ResolvedConfig } from "../../shared/src/types.js";
 import { confusableSkeleton } from "./confusables.js";
 import { toAsciiStrict, toUnicode } from "./idna.js";
+import { toLowerCase } from "./lowercase.js";
 import { domainStr, isIpAddressLiteral, localPartStr, ParseFailure, type Parsed } from "./parser.js";
 import { BUILTIN, lookup, type Provider } from "./provider.js";
 
@@ -27,7 +28,7 @@ export function normalize(parsed: Parsed, config: ResolvedConfig, registry: read
   let canonicalDomain: string;
   if (nfcDomain.startsWith("[")) {
     const inner = nfcDomain.startsWith("[") && nfcDomain.endsWith("]") ? nfcDomain.slice(1, -1) : nfcDomain;
-    canonicalDomain = isIpAddressLiteral(inner) ? nfcDomain.toLowerCase() : nfcDomain;
+    canonicalDomain = isIpAddressLiteral(inner) ? toLowerCase(nfcDomain) : nfcDomain;
   } else {
     const ascii = toAsciiStrict(nfcDomain);
     if (ascii === undefined) {
@@ -43,7 +44,7 @@ export function normalize(parsed: Parsed, config: ResolvedConfig, registry: read
   const provider = config.providerAware ? lookup(registry, canonicalDomain) : undefined;
 
   const lowercaseLocal = provider !== undefined && !isQuoted ? provider.lowercaseLocal : config.casePolicy === "all";
-  const casedLocal = lowercaseLocal ? nfcLocal.toLowerCase() : nfcLocal;
+  const casedLocal = lowercaseLocal ? toLowerCase(nfcLocal) : nfcLocal;
 
   let tag: string | undefined;
   let localAfterDots: string;

@@ -158,5 +158,17 @@ export function contract(name: string, backend: Backend): void {
       // Cyrillic а (U+0430) in place of Latin a.
       expect(backend.confusableSkeleton(`p${String.fromCodePoint(0x430)}ypal`)).toBe("paypal");
     });
+
+    it("lowercases on the crate's Unicode tables, not the engine's", () => {
+      // U+A7DD lowercases to U+0277 in the Rust toolchain's tables, while
+      // an engine on Unicode 17 leaves it unchanged.
+      expect(backend.confusableSkeleton(String.fromCodePoint(0xa7dd))).toBe(String.fromCodePoint(0x277));
+    });
+
+    it("drops default-ignorable characters from the skeleton", () => {
+      // A soft hyphen (U+00AD) and a zero-width space (U+200B) have an empty
+      // prototype, so the skeleton matches the string without them.
+      expect(backend.confusableSkeleton("pay­pa​l")).toBe("paypal");
+    });
   });
 }

@@ -2,6 +2,7 @@
 // skeleton (NFD, prototype per character, NFD), then lowercase.
 
 import { CONFUSABLES } from "../generated/confusables-data.js";
+import { toLowerCase } from "./lowercase.js";
 
 let table: Map<number, string> | undefined;
 
@@ -12,11 +13,16 @@ function prototypes(): Map<number, string> {
   for (const entry of CONFUSABLES.split(",")) {
     const colon = entry.indexOf(":");
     const source = parseInt(entry.slice(0, colon), 16);
-    const target = entry
-      .slice(colon + 1)
-      .split(" ")
-      .map((hex) => String.fromCodePoint(parseInt(hex, 16)))
-      .join("");
+    // An empty target is a character the skeleton drops (UTS #39 maps
+    // default-ignorables such as U+00AD and U+200B to nothing).
+    const hexes = entry.slice(colon + 1);
+    const target =
+      hexes === ""
+        ? ""
+        : hexes
+            .split(" ")
+            .map((hex) => String.fromCodePoint(parseInt(hex, 16)))
+            .join("");
     table.set(source, target);
   }
   return table;
@@ -29,5 +35,5 @@ export function confusableSkeleton(input: string): string {
   for (const ch of input.normalize("NFC").normalize("NFD")) {
     mapped += map.get(ch.codePointAt(0)!) ?? ch;
   }
-  return mapped.normalize("NFD").toLowerCase();
+  return toLowerCase(mapped.normalize("NFD"));
 }
