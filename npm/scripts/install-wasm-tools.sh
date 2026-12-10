@@ -5,7 +5,10 @@
 # projects' release archives, checked against the published SHA-256 sums.
 set -euo pipefail
 
-BINARYEN_VERSION=version_133
+# binaryen is taken at its latest release, read from where GitHub redirects
+# `releases/latest`; the build logs the version it used.
+BINARYEN_VERSION="$(basename "$(curl -sSfL -o /dev/null -w '%{url_effective}' https://github.com/WebAssembly/binaryen/releases/latest)")"
+echo "binaryen ${BINARYEN_VERSION}"
 
 repo_root="$(cd "$(dirname "$0")/../.." && pwd)"
 bindgen_version="$(cargo metadata --manifest-path "$repo_root/Cargo.toml" --format-version 1 --locked |
