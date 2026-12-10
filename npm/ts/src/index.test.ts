@@ -39,6 +39,13 @@ describe("ts: lowercase", () => {
     expect(toLowerCase("Σ")).toBe("σ");
     expect(toLowerCase("'Σ")).toBe("'σ");
   });
+
+  // The rule's cased and case-ignorable classes come from the crate's
+  // tables too: U+A7DD is cased there but not to a Unicode 17 engine, so a
+  // sigma after it ends a word as it does in Rust.
+  it("finds the final-sigma context on the crate's Unicode tables", () => {
+    expect(toLowerCase("꟝Σ")).toBe("ɷς");
+  });
 });
 
 describe("ts: default trie source", () => {
