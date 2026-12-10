@@ -41,13 +41,9 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"
+          # Node 26 bundles an npm new enough for trusted publishing (OIDC).
+          node-version: "26"
           registry-url: "https://registry.npmjs.org"
-
-      # Trusted publishing (OIDC) requires npm >= 11.5.1; Node 22 ships an older
-      # CLI. Pin the version so release behavior stays deterministic.
-      - name: Upgrade npm for trusted publishing
-        run: npm install -g npm@11.5.1
 
       - name: Install the WebAssembly toolchain
         run: ./npm/scripts/install-wasm-tools.sh

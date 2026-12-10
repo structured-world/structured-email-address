@@ -158,5 +158,11 @@ export function contract(name: string, backend: Backend): void {
       // Cyrillic а (U+0430) in place of Latin a.
       expect(backend.confusableSkeleton(`p${String.fromCodePoint(0x430)}ypal`)).toBe("paypal");
     });
+
+    it("drops default-ignorable characters from the skeleton", () => {
+      // A soft hyphen (U+00AD) and a zero-width space (U+200B) have an empty
+      // prototype, so the skeleton matches the string without them.
+      expect(backend.confusableSkeleton("pay­pa​l")).toBe("paypal");
+    });
   });
 }
