@@ -26,9 +26,14 @@ const SIGMA = 0x3a3;
 const CASE_IGNORABLE = /\p{Case_Ignorable}/u;
 const CASED = /\p{Cased}/u;
 
-/** Whether, skipping case-ignorable characters, the next one is cased. */
-function caseIgnorableThenCased(chars: Iterable<string>): boolean {
-  for (const ch of chars) {
+/**
+ * Whether, walking from `from` in direction `step` and skipping case-ignorable
+ * characters, the first other character is cased. Each walk stops at the
+ * nearest non-ignorable character, so across a string the walks stay linear.
+ */
+function caseIgnorableThenCased(chars: readonly string[], from: number, step: 1 | -1): boolean {
+  for (let i = from; i >= 0 && i < chars.length; i += step) {
+    const ch = chars[i]!;
     if (!CASE_IGNORABLE.test(ch)) return CASED.test(ch);
   }
   return false;
@@ -47,7 +52,7 @@ export function toLowerCase(input: string): string {
     const ch = chars[i]!;
     const cp = ch.codePointAt(0)!;
     if (cp === SIGMA) {
-      const final = caseIgnorableThenCased(chars.slice(0, i).reverse()) && !caseIgnorableThenCased(chars.slice(i + 1));
+      const final = caseIgnorableThenCased(chars, i - 1, -1) && !caseIgnorableThenCased(chars, i + 1, 1);
       out += final ? "ς" : "σ";
     } else {
       out += map.get(cp) ?? ch;
