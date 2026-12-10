@@ -46,7 +46,7 @@
     "node": "^22.14.0 || >=24.0.0"
   },
   "scripts": {
-    "gen:data": "node scripts/gen-confusables.mjs",
+    "gen:data": "node scripts/gen-unicode-data.mjs",
     "build": "npm run gen:data && tsup && node -e \"require('fs').copyFileSync('../../README.md','README.md')\"",
     "test": "npm run gen:data && vitest run",
     "typecheck": "npm run gen:data && tsc --noEmit"

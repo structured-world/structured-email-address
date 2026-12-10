@@ -2,6 +2,7 @@
 // skeleton (NFD, prototype per character, NFD), then lowercase.
 
 import { CONFUSABLES } from "../generated/confusables-data.js";
+import { toLowerCase } from "./lowercase.js";
 
 let table: Map<number, string> | undefined;
 
@@ -34,5 +35,5 @@ export function confusableSkeleton(input: string): string {
   for (const ch of input.normalize("NFC").normalize("NFD")) {
     mapped += map.get(ch.codePointAt(0)!) ?? ch;
   }
-  return mapped.normalize("NFD").toLowerCase();
+  return toLowerCase(mapped.normalize("NFD"));
 }
