@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.23](https://github.com/structured-world/structured-email-address/compare/v0.0.22...v0.0.23) - 2027-01-02
+
+### Documentation
+
+- replace wallet links with foundation funding ([#115](https://github.com/structured-world/structured-email-address/pull/115))
+
 ## [0.0.22](https://github.com/structured-world/structured-email-address/compare/v0.0.21...v0.0.22) - 2026-10-21
 
 ### Added
