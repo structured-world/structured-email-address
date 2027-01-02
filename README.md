@@ -348,15 +348,10 @@ the appropriate strictness level, while malformed inputs (bad IP literals,
 over-length parts, bare control characters) are rejected. See
 [`tests/conformance.rs`](tests/conformance.rs).
 
-## Support the Project
+## Funding
 
-<div align="center">
-
-![USDT TRC-20 Donation QR Code](assets/usdt-qr.svg)
-
-USDT (TRC-20), maintainer's personal wallet: `TFDsezHa1cBkoeZT5q2T49Wp66K8t2DmdA`
-
-</div>
+[Donate to Structured World](https://sw.foundation/donate?repo=structured-world%2Fstructured-email-address)
+to support open source development.
 
 ## License
 
